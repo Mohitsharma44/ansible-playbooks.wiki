@@ -1,0 +1,30 @@
+Making Changes to the server using Ansible Modules
+> This assumes you have created a `hosts` file
+
+- Install a package using apt (replace with yum, apk, pacman etc according to your system)
+```
+ansible multi -s -m apt -a "name=<name_of_package> state=installed>" -i ./hosts
+```
+The above snippet will make sure the `<name_of_package>` is installed. If not, it will install it (along with dependencies for the `<name_of_package>`). 
+The following new flags are used:
+- -s is `sudo` flag
+- -m is for the `module` name to execute
+- -a is for the `module` argument
+
+- Make sure a service is running and is enabled
+```
+ansible multi -s -m service -a "name=<name_of_service> state=started enabled=yes" -i ./hosts -f1
+```
+The above command will make sure the service has been started and is enabled. 
+The following new flags are used
+- -f1 is for the number of forks. in this case, `1` means executing the command sequentially instead of parallel(y)
+
+- [Ex: ]Sync server clock with NTP servers
+```
+# Stop the service
+ansible multi -s -m service -a "name=ntp state=stopped enabled=false" -i ./hosts
+# get time slew
+ansible multi -s -a "ntpdate -q 0.ubuntu.pool.ntp.org" -i ./hosts
+# start ntp service
+ansible multi -s -m service -a "name=ntp state=started enabled=yes" -i ./hosts
+```
