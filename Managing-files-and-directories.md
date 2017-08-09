@@ -1,6 +1,6 @@
 #### Creating a file
 ```
-ansible multi -m file -a "dest=/tmp/test.txt group=admin mode=664 state=touch"
+ansible multi -m file -a "dest=/tmp/test.txt group=admin mode=664 state=touch" -i ./hosts
 ```
 The above command will create an empty file (`touch`) in /tmp/test.txt with `644` mode for group `admin`
 
@@ -9,7 +9,7 @@ The above command will create an empty file (`touch`) in /tmp/test.txt with `644
 
 #### Deleting a file / Driectory
 ```
-ansible multi -m file -a "dest=/path/to/file/or/directory state=absent"
+ansible multi -m file -a "dest=/path/to/file/or/directory state=absent" -i ./hosts
 ```
 
 #### Getting info about a file (stat)
