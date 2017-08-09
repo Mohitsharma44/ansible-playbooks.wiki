@@ -1,4 +1,4 @@
 - Home
 - Ad-Hoc Commands
-  - Creating/ Setting-up Servers
-  - Managing Users and Groups
+  - [Creating/ Setting-up Servers](./Making-Changes-using-Ansible-ad-hoc-commands)
+  - [Managing Users and Groups](./Managing-users-and-groups)
