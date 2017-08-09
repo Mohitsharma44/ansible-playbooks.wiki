@@ -7,9 +7,9 @@ ansible multi -s -m apt -a "name=<name_of_package> state=installed>" -i ./hosts
 ```
 The above snippet will make sure the `<name_of_package>` is installed. If not, it will install it (along with dependencies for the `<name_of_package>`). 
 The following new flags are used:
-  - -s is `sudo` flag
-  - -m is for the `module` name to execute
-  - -a is for the `module` argument
+  - `-s` is `sudo` flag
+  - `-m` is for the `module` name to execute
+  - `-a` is for the `module` argument
 
 #### Make sure a service is running and is enabled
 ```
@@ -17,7 +17,7 @@ ansible multi -s -m service -a "name=<name_of_service> state=started enabled=yes
 ```
 The above command will make sure the service has been started and is enabled. <br/>
 The following new flags are used
-  - -f1 is for the number of forks. in this case, `1` means executing the command sequentially instead of parallel(y)
+  - `-f1` is for the number of forks. in this case, `1` means executing the command sequentially instead of parallel(y)
 
 #### [Ex: ]Sync server clock with NTP servers
 ```
@@ -28,3 +28,15 @@ ansible multi -s -a "ntpdate -q 0.ubuntu.pool.ntp.org" -i ./hosts
 # start ntp service
 ansible multi -s -m service -a "name=ntp state=started enabled=yes" -i ./hosts
 ```
+
+#### [Ex: ] Making changes to just one server
+```
+ansible -s -a "service ntp restart" --limit "192.168.60.4"
+```
+OR
+```
+ansible multi -s -m service "name=ntp state=restarted enabled=yes" -i ./hosts --limit "192.168.60.4"
+```
+OR instead of `multi`, you can pass the `group` that you may have in the hosts file. <br/>
+The following new flags are used:
+- `--limit` to limit the command to a specific host in the specified group. You can also pass wildcard (*).
