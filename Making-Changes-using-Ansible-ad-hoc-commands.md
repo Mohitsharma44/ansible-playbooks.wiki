@@ -40,3 +40,10 @@ ansible multi -s -m service "name=ntp state=restarted enabled=yes" -i ./hosts --
 OR instead of `multi`, you can pass the `group` that you may have in the hosts file. <br/>
 The following new flags are used:
 - `--limit` to limit the command to a specific host in the specified group. You can also pass wildcard (*).
+
+#### To run operations in background
+```
+ansible multi -s -B 3600 -m apt -a "update_cache=yes" -i ./hosts
+```
+The following new flags are used:
+  - B <seconds> number of seconds to let the job run
