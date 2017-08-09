@@ -2,3 +2,4 @@
 - Ad-Hoc Commands
   - [Creating/ Setting-up Servers](./Making-Changes-using-Ansible-ad-hoc-commands)
   - [Managing Users and Groups](./Managing-users-and-groups)
+  - [Managing Files and Directories](./Managing-files-and-directories)
