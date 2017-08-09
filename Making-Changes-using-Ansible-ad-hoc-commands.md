@@ -47,3 +47,6 @@ ansible multi -s -B 3600 -m apt -a "update_cache=yes" -i ./hosts
 ```
 The following new flags are used:
   - B <seconds> number of seconds to let the job run
+
+> For long running operations, you can check the status of the operation by taking note of ansible_job_id returned immediately by above command and then running:
+`ansible multi -m async_status -a "jid=<jid_from_above>"` -i ./hosts
