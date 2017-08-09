@@ -48,5 +48,21 @@ ansible multi -s -B 3600 -m apt -a "update_cache=yes" -i ./hosts
 The following new flags are used:
   - B <seconds> number of seconds to let the job run
 
-> For long running operations, you can check the status of the operation by taking note of ansible_job_id returned immediately by above command and then running:
+> For long running operations, you can check the status of the operation by taking note of `ansible_job_id` returned immediately by above command and then running:
 `ansible multi -m async_status -a "jid=<jid_from_above>"` -i ./hosts
+
+#### Setting up a cronjob
+```
+ansible multi -s -m cron -a "name='my-fancy-daily-script' hour=5 job='/path/to/fancy/script.sh' user=root" -i ./hosts
+```
+You can run the cronjobs at `special_time` like `reboot`, `annually`, `monthly`, `weekly`, `daily`, `hourly`
+
+#### Removing cronjob
+```
+ansible multi -s -m cron -a "name='my-fancy-daily-script' state=absent" -i ./hosts
+```
+
+#### Cloning a Git Repo
+```
+ansible multi -m git -a "repo=git://github.com/Mohitsharma44/<som_repo>.git dest=/opt/<appname> update=yes version=HEAD" -i ./hosts
+```
