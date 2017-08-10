@@ -5,3 +5,4 @@
   - [Managing Files and Directories](./Managing-files-and-directories)
 - ### Playbooks
   - [ansible-playbook arguments](./ansible-playbook-arguments)
+  - [Variables pre & post tasks and handlers](./vars-pre-post-and-handlers)
