@@ -35,3 +35,7 @@ handlers:
 > You can also put handlers in different file just like variables.
 
 For a sample playbook file containing above materials, refer [test/vagrant3](https://github.com/Mohitsharma44/ansible-playbooks/tree/master/test/vagrant3)
+
+This test environment contains vagrant configuration with Ansible provisioning for running a ghost blogging platform behind Nginx which is serving as a reverse proxy.
+
+> Don't worry about the specific contents of `playbook.yml` file in it which may look overwhelming, we will cover that in upcoming posts (and also make it tidy and organized)
