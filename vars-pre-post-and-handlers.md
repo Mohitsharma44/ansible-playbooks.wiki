@@ -1,10 +1,20 @@
 ### variables
-Instead of passing the variables via the command line, we will use a YAML file for declaring variables (e.g. `vars.yml`). This helps in keeping the main playbook file clean and organized. In the playbook file, we need to tell Ansible where to look for variables. Your playbook.yml file would look something like this:
+Instead of passing the variables via the command line, we can pass the variables inline under the `vars_files`. 
+```
+- hosts: all
+  vars:
+    ghost_username: ghost
+    nginx_confd: /etc/nginx/nginx.conf 
+```
+
+However, soon you will have more variables and it will make your playbook look a bit cluttered. Luckily, Ansible also allows us to use a YAML file for declaring variables (e.g. `vars.yml`) and pass that under vars_files`. This helps in keeping the main playbook file clean and organized. In the playbook file, we need to tell Ansible where to look for variables. Your playbook.yml file would look something like this:
 ```
 - hosts: all
   vars_files:
     - vars.yml
 ```
+
+
 
 ### pre_tasks and post_tasks
 Using `pre_tasks` and `post_tasks` user can run certain tasks before or after running the main set of tasks. A general use case for `pre_task` could be when you need to make sure that your system package manager's cache is updated. For `post_task` something like waiting for web servers to come back up after a (rolling-) update or something similar. In your main playbook, this would look something like this:
