@@ -1,14 +1,16 @@
 ### include
 If you saw the [test/vagrant3](https://github.com/Mohitsharma44/ansible-playbooks/tree/master/test/vagrant3), you'll agree that it definitely looks horribly ugly. Just like when developers write multiple files and then include them in a single main file to keep the main executable file as decluttered and as clean as possible, we can also break down our tasks into multiple files and then `include` them in the main `playbook.yml` (or whatever you call your main playbook) file.
 
-Check the example [test/vagrant4](https://github.com/Mohitsharma44/ansible-playbooks/tree/master/test/vagrant4) where we take the same code from vagrant3 and instead of putting all our tasks in a single `playbook.yml` file, we logically break down our `tasks` into:
+Check the example [test/vagrant4](https://github.com/Mohitsharma44/ansible-playbooks/tree/master/test/vagrant4) where we take the same code from vagrant3 and instead of putting all our tasks in a single `playbook.yml` file, we logically break down our `playbook.yml` into:
 - `setup-host.yml` -- containing tasks related to creating user and installing any system-related package
 - `install-node.yml` -- containing tasks related to installing `nvm` and `node` and symlinking them to system's bin
 - `install-ghost.yml` -- containing tasks related to installing ghost dependencies and then ghost
 - `install-nginx.yml` -- containing tasks related to installing nginx, setting up configuration and restarting using handler
 - `nginx_handlers.yml` -- containing task to restart nginx
 - `vars.yml` -- for variables
-and put these in a directory called `tasks`, `handlers` and `vars` respectively
+- `ghostblog.conf.j2` -- template for nginx to reverse proxy the requests on port 80 to 2368.
+
+and put these in a directory called `tasks`, `handlers`, `vars` and `templates` respectively
 
 Now, in our main playbook, `playbook.yml` file, we simply include all these files in whatever logical sequence we want. All we have to do is provide the path to the yml files inside the `tasks` and `handlers`
 
