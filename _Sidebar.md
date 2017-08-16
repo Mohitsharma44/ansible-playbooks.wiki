@@ -7,3 +7,4 @@
   - [ansible-playbook arguments](./ansible-playbook-arguments)
   - [Variables pre & post tasks and handlers](./vars-pre-post-and-handlers)
   - [include & tags](./include-and-tags)
+  - [roles](./roles)
