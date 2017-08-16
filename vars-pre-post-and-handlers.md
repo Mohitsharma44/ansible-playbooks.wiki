@@ -29,6 +29,8 @@ post_tasks:
     wait_for: 'host={{ inventory_hostname }} port=80 state=started timeout=80'
 ...
 ```
+> Note how we reference to the variable using jinja2 template.
+
 In the above example for `pre_tasks` asks Ansible to update the apt cache if it's older than the cache_valid_time. (This option is set in seconds). <br/>
 For post_tasks, `wait_for` waits for a condition before continuing. In our case, it waits for the current host's (specified by `inventory_hostname`) port 80 to be opened. It will wait for `timeout` seconds before skipping.
 
