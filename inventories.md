@@ -67,6 +67,8 @@ Next, add a droplet. The configuration for these two tasks will vary based on th
 
 Next, add the newly created host to our inventory! (just the ip address). Finally, you can run your plays for that / those hosts that you *dynamically* added to your inventory.
 
-> An important thing to remember is that droplets don't really have python2 installed. Which means ansible won't be able to run any commands (that's its only dependency!) So in the `pre_tasks` we check if python executable exists in system's bin directory, if not, then we install minimal python. Once we are done with these steps, the following tasks, roles etc. can be run on these droplets just like the way we have been running it in the vagrant environment.
+> An important thing to remember is that droplets don't really have python2 installed. Which means ansible won't be able to run any commands (that's its only dependency!) So in the `pre_tasks` we check if python executable exists in system's bin directory, if not, then we install minimal python. 
+
+Once we are done with these steps, the following tasks, roles etc. can be run on these droplets just like the way we have been running it in the vagrant environment.
 
 For complete introductory lab, refer [test/digitalocean1](https://github.com/Mohitsharma44/ansible-playbooks/tree/master/test/digitalocean1)
