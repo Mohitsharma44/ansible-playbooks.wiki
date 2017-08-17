@@ -8,3 +8,4 @@
   - [Variables pre & post tasks and handlers](./vars-pre-post-and-handlers)
   - [include & tags](./include-and-tags)
   - [roles](./roles)
+  - [inventories](./inventories)
